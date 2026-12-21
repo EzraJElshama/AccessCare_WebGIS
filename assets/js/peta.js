@@ -204,7 +204,7 @@ function hitungBuffer() {
         fmt(luasTerjangkau / luasBatas * 100, 1) + "%",
         fmt(luasBelum, 1) + " km\u00B2",
         "Terjangkau " + fmt(luasTerjangkau, 1) + " km\u00B2 dari " + fmt(luasBatas, 1) +
-        " km\u00B2 wilayah. Radius garis lurus, bukan jarak tempuh lewat jalan."
+        " km\u00B2 wilayah."
     );
 }
 
