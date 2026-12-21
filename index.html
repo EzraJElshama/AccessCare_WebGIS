@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AccessCare | WebGIS Keterjangkauan Puskesmas Gunungkidul</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <main class="hero">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+        <span class="ring r3"></span>
+        <span class="ring r4"></span>
+
+        <div class="hero-content">
+            <span class="hero-badge"><i class="bi bi-heart-pulse-fill"></i> WebGIS Pemerataan Layanan Kesehatan</span>
+
+            <h1 class="hero-title">Access<span>Care</span></h1>
+
+            <p class="hero-sub">Evaluasi Keterjangkauan Puskesmas di Kabupaten Gunungkidul Berbasis Analisis Buffer</p>
+
+            <div class="hero-actions">
+                <a href="peta.html" class="btn btn-ac-accent btn-lg px-4"><i class="bi bi-map"></i> View Map</a>
+                <a href="https://github.com/EzraJElshama" target="_blank" rel="noopener"
+                    class="btn btn-ac-outline btn-lg px-4"><i class="bi bi-github"></i> GitHub</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <strong id="stat-jumlah">-</strong>
+                    <small>Puskesmas terdata</small>
+                </div>
+                <div class="hero-stat">
+                    <strong>3 km</strong>
+                    <small>Radius Puskesmas</small>
+                </div>
+                <div class="hero-stat">
+                    <strong>1,5 km</strong>
+                    <small>Radius Puskesmas Pembantu</small>
+                </div>
+            </div>
+
+            <p class="mt-4 mb-0 small">
+                <a href="tabel.html" class="link-light link-underline-opacity-50"><i class="bi bi-table"></i> Lihat tabel
+                    data puskesmas</a>
+            </p>
+        </div>
+
+        <footer class="hero-footer">
+            Ezra J Elshama &middot; 25/560196/SV/26403 &middot; PGWEB-B &middot; Sekolah Vokasi UGM
+        </footer>
+    </main>
+
+    <script>
+        fetch("api/puskesmas.php")
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                document.getElementById("stat-jumlah").textContent = data.length;
+            });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AccessCare | Tabel Data Puskesmas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-ac navbar-ac shadow-sm" id="navbar-tabel">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-semibold" href="index.html"><i class="bi bi-heart-pulse-fill"></i> AccessCare</a>
+            <ul class="navbar-nav flex-row ms-auto gap-3">
+                <li class="nav-item"><a class="nav-link" href="peta.html">Peta</a></li>
+                <li class="nav-item"><a class="nav-link active" href="tabel.html">Database</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container-fluid py-3 px-3 px-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h1 class="h4 mb-0 text-ac">Data Puskesmas Kabupaten Gunungkidul</h1>
+                <small class="text-body-secondary">Database Puskesmas</small>
+            </div>
+            <button type="button" class="btn btn-ac" id="btn-tambah"><i class="bi bi-plus-lg"></i> Tambah data</button>
+        </div>
+
+        <div class="row g-2 mb-2">
+            <div class="col-md-4">
+                <select class="form-select" id="filter-kemampuan" aria-label="Filter kemampuan">
+                    <option value="">Semua kemampuan</option>
+                    <option value="RAWAT INAP">Rawat inap</option>
+                    <option value="NON RAWAT INAP">Non rawat inap</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="alert-tabel"></div>
+
+        <div class="tabel-wrap">
+            <table class="table table-sm table-striped table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th data-kolom="id">id <i class="bi"></i></th>
+                        <th data-kolom="kode_sarana">kode_sarana <i class="bi"></i></th>
+                        <th data-kolom="nama_fas">nama_fas <i class="bi"></i></th>
+                        <th data-kolom="alamat">alamat <i class="bi"></i></th>
+                        <th data-kolom="longitude">longitude <i class="bi"></i></th>
+                        <th data-kolom="latitude">latitude <i class="bi"></i></th>
+                        <th data-kolom="kemampuan">kemampuan <i class="bi"></i></th>
+                        <th data-kolom="paramedis">paramedis <i class="bi"></i></th>
+                        <th class="no-sort">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="isi-tabel"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content" id="form-puskesmas">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="formModalLabel">Tambah data</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="f-id">
+
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="f-kode">Kode sarana</label>
+                        <input type="text" class="form-control" id="f-kode">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="f-nama">Nama fasilitas</label>
+                        <input type="text" class="form-control" id="f-nama">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="f-alamat">Alamat</label>
+                        <textarea class="form-control" id="f-alamat" rows="2"></textarea>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small mb-1" for="f-lon">Longitude</label>
+                            <input type="text" inputmode="decimal" class="form-control" id="f-lon" placeholder="110.6">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small mb-1" for="f-lat">Latitude</label>
+                            <input type="text" inputmode="decimal" class="form-control" id="f-lat" placeholder="-7.95">
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-7">
+                            <label class="form-label small mb-1" for="f-kemampuan">Kemampuan</label>
+                            <select class="form-select" id="f-kemampuan">
+                                <option value="RAWAT INAP">RAWAT INAP</option>
+                                <option value="NON RAWAT INAP">NON RAWAT INAP</option>
+                            </select>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label small mb-1" for="f-paramedis">Paramedis</label>
+                            <input type="number" min="0" step="1" class="form-control" id="f-paramedis" value="0">
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger py-2 small mb-0" id="f-galat" hidden></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-ac" id="f-simpan">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="hapusModal" tabindex="-1" aria-labelledby="hapusModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="hapusModalLabel">Hapus data?</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Data <strong id="hapus-nama"></strong> akan dihapus dari database dan tidak dapat dikembalikan.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" id="hapus-ya">Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="assets/js/tabel.js"></script>
+</body>
+
+</html>
